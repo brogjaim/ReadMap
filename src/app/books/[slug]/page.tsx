@@ -5,8 +5,6 @@ import { generateReadingPath } from '@/lib/reading-path-engine';
 import { PathMode } from '@/types/database';
 import ReadingPathDisplay from '@/components/ReadingPathDisplay';
 
-export const dynamic = 'force-dynamic';
-
 async function getBookBySlug(slug: string) {
   const { data: book, error } = await supabase
     .from('books')

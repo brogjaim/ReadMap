@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-export const dynamic = 'force-dynamic';
-
 async function getBooks() {
   const { data: books, error } = await supabase
     .from('books')
