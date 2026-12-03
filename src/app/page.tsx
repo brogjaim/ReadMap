@@ -27,10 +27,16 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
-              href="/books"
+              href="/search"
               className="flex-1 px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-xl transition-colors text-center"
             >
-              Browse Books & Generate Paths
+              Search Books or Authors
+            </Link>
+            <Link
+              href="/books"
+              className="px-6 py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium rounded-xl transition-colors text-center"
+            >
+              Browse Loaded Books
             </Link>
           </div>
         </div>

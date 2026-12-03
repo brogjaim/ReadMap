@@ -4,7 +4,14 @@ import { supabase } from '@/lib/supabase';
 async function getBooks() {
   const { data: books, error } = await supabase
     .from('books')
-    .select('id, title, slug, series_position')
+    .select(`
+      id,
+      title,
+      slug,
+      series_position,
+      authors ( name ),
+      series ( name )
+    `)
     .order('title');
 
   if (error) {
@@ -21,6 +28,7 @@ export default async function BooksPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-rose-50 to-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
+        {/* Header */}
         <div className="mb-10">
           <Link href="/" className="text-rose-600 hover:text-rose-800 text-sm font-medium">
             ← Back to Home
@@ -31,6 +39,7 @@ export default async function BooksPage() {
           </p>
         </div>
 
+        {/* Books Grid */}
         {books.length === 0 ? (
           <div className="text-center py-20 text-gray-500">
             No books found. Make sure the seed data was loaded correctly.
@@ -48,11 +57,16 @@ export default async function BooksPage() {
                     <h2 className="text-lg font-semibold text-gray-900">
                       {book.title}
                     </h2>
-                    {book.series_position && (
-                      <p className="text-sm text-gray-500 mt-1">
-                        Series position: {book.series_position}
-                      </p>
-                    )}
+                    <p className="text-sm text-gray-500 mt-1">
+                      {book.authors?.name}
+                      {book.series?.name && (
+                        <span>
+                          {' '}
+                          · {book.series.name}
+                          {book.series_position && ` #${book.series_position}`}
+                        </span>
+                      )}
+                    </p>
                   </div>
                   <span className="text-rose-600 text-sm font-medium">
                     View path →
@@ -66,4 +80,3 @@ export default async function BooksPage() {
     </main>
   );
 }
-
